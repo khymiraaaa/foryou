@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOR YOU MY LOVE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: background 0.5s ease;
+    }
+
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+    }
+
+    .title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    .portrait {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 8px;
+      margin: 30px auto;
+      max-width: 600px;
+    }
+
+    .letter {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #333;
+      padding: 15px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f0f0f0, #e6e6e6);
+      box-shadow: 5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70px;
+    }
+
+    .letter:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(145deg, #e6e6e6, #f0f0f0);
+      box-shadow: 10px 10px 20px #d9d9d9, -10px -10px 20px #ffffff;
+    }
+
+    .feature-letter {
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      color: white;
+      font-size: 2.2rem;
+    }
+
+    .heart-letter {
+      color: #ff6b6b;
+      animation: pulse 2s infinite;
+    }
+
+    .message-page {
+      padding: 40px;
+    }
+
+    .message-title {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .message-content {
+      font-size: 1.3rem;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .back-button {
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .back-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .message-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @media (max-width: 768px) {
+      .title {
+        font-size: 2.5rem;
+      }
+      
+      .letter {
+        font-size: 1.4rem;
+        min-height: 50px;
+        padding: 10px;
+      }
+      
+      .feature-letter {
+        font-size: 1.8rem;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .message-title {
+        font-size: 2rem;
+      }
+
+      .message-content {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portrait {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      
+      .letter {
+        font-size: 1.2rem;
+        min-height: 40px;
+        padding: 8px;
+      }
+      
+      .title {
+        font-size: 2rem;
+      }
+
+      .message-image {
+        width: 150px;
+        height: 150px;
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main Portrait Page -->
+  <div id="main-page" class="page active">
+    <div class="container">
+      <h1 class="title">iloveyou baby</h1>
+      
+      <div class="portrait">
+        <!-- First row: Hair/Head outline -->
+        <div class="letter" onclick="showPage('page1')">1</div>
+        <div class="letter" onclick="showPage('page2')">2</div>
+        <div class="letter" onclick="showPage('page3')">3</div>
+        <div class="letter" onclick="showPage('page4')">4</div>
+        
+        <!-- Second row: Forehead -->
+        <div class="letter" onclick="showPage('page5')">5</div>
+        <div class="letter" onclick="showPage('page6')">6</div>
+        <div class="letter" onclick="showPage('page7')">7</div>
+        <div class="letter" onclick="showPage('page8')">8</div>
+        
+        <!-- Third row: Eyes -->
+        <div class="letter" onclick="showPage('page9')">9</div>
+        <div class="letter feature-letter" onclick="showPage('page10')">AUDREY</div>
+        <div class="letter feature-letter" onclick="showPage('page11')">DOLANO</div>
+        <div class="letter" onclick="showPage('page12')">10</div>
+        
+        <!-- Fourth row: Nose area -->
+        <div class="letter" onclick="showPage('page13')">11</div>
+        <div class="letter" onclick="showPage('page14')">12</div>
+        <div class="letter" onclick="showPage('page15')">13</div>
+        <div class="letter" onclick="showPage('page16')">14</div>
+        
+        <!-- Fifth row: Mouth -->
+        <div class="letter" onclick="showPage('page17')">15</div>
+        <div class="letter" onclick="showPage('page18')">16</div>
+        <div class="letter" onclick="showPage('page19')">17</div>
+        <div class="letter" onclick="showPage('page20')">18</div>
+        
+        <!-- Sixth row: Chin/Neck -->
+        <div class="letter" onclick="showPage('page21')">19</div>
+        <div class="letter" onclick="showPage('page22')">20</div>
+        <div class="letter" onclick="showPage('page23')">21</div>
+        <div class="letter" onclick="showPage('page24')">22</div>
+      </div>
+      
+      <p class="message-content">
+        Click any number to discover a special message just for you...
+      </p>
+    </div>
+  </div>
+
+  <!-- Message Pages -->
+  <div id="page1" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Hi Lovey HAHAHAHAAAHAAHHA</h2>
+      <p class="message-content">
+        Do what makes you happy, and the world will be a happier place.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page2" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Hi Babe</h2>
+      <p class="message-content">
+        If i could give you one thing in life, I would give you the ability to see yourself through my eyes,
+        only then would you realize how special you are to me.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page3" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Babyyyyy</h2>
+      <p class="message-content">
+        If i had a flower for every time I thought of you, I could walk in my garden forever.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page4" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Our Melody</h2>
+      <p class="message-content">
+       I am inlove with your smile, your eyes, your laugh, your everything. But most of all, I am in love with you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page5" class="page">
+    <div class="container message-page">
+      <div class="message-image">❤️</div>
+      <h2 class="message-title">Heart to Heart</h2>
+      <p class="message-content">
+        My heart found its home in yours. Every beat whispers your name, 
+        every pulse echoes our love story that grows stronger with each passing day.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page6" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">My Baby</h2>
+      <p class="message-content">
+        You are my everything - my comfort, my joy, my peace. 
+        Calling you "my baby" isn't just a term of endearment; 
+        it's a promise to always cherish and protect you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back to Portrait</button>
+    </div>
+  </div>
+
+  <div id="page7" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">My Audrey</h2>
+      <p class="message-content">
+        Your smile is my favorite sight in the world. It has the power to 
+        brighten my darkest days and make everything feel right again.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page8" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Hon</h2>
+      <p class="message-content">
+        Through all of time and space, my heart will always belong to you. 
+        This love isn't just for now - it's for every moment that follows.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page9" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Baby</h2>
+      <p class="message-content">
+        You never fail to amaze me. Everyday there is something new that makes me love you even more.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page10" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Lovelove</h2>
+      <p class="message-content">
+        I realized i was thinking of you, and i began to wonder how long you'd been on my mind. Then it occured to me, since the day we met, you have never left.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page11" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Bebe</h2>
+      <p class="message-content">
+        Whatever happens tommorrow or for the rest of my life, I'm happy now...because I love you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page12" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Gha</h2>
+      <p class="message-content">
+        If you are alone, i'll be your shadow. If you want to cry, i'll be your shoulder. If you want to laugh, i'll be your clown. But most of all, if you ever need love, i'll be yours.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page13" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Baby ko</h2>
+      <p class="message-content">
+        I never want to stop making memories with you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page14" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Cutiee</h2>
+      <p class="message-content">
+        The best moments in my life are the ones that i have spend with you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page15" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">My Love</h2>
+      <p class="message-content">
+        You see, I love you and I don't want to lose you because my life has been better since the day I found you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page16" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Darling</h2>
+      <p class="message-content">
+        When I look into your eyes, I know I have found the mirror of my soul.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page17" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Sweetie</h2>
+      <p class="message-content">
+        It's always better when we're together.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page18" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Langga</h2>
+      <p class="message-content">
+        I am not be the best but I promis I will love you with all my heart.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page19" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Mahal</h2>
+      <p class="message-content">
+        You are the best thing that ever happened to me.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page20" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Wifey</h2>
+      <p class="message-content">
+        I must be dancing on clouds beacuase being with you feels like a dream come true.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page21" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Honey</h2>
+      <p class="message-content">
+        Well, I found a girl beautiful and sweet. Oh i never knew you were the someone waiting for me.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <div id="page22" class="page">
+    <div class="container message-page">
+      <div class="message-image">💖</div>
+      <h2 class="message-title">Love</h2>
+      <p class="message-content">
+        You want to know why I am smiling? Because I am thinking of you.
+      </p>
+      <button class="back-button" onclick="showPage('main-page')">Back</button>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Show the selected page
+      const selectedPage = document.getElementById(pageId);
+      if (selectedPage) {
+        selectedPage.classList.add('active');
+        
+        // Change background gradient based on page
+        const randomHue = Math.floor(Math.random() * 360);
+        document.body.style.background = `linear-gradient(135deg, hsl(${randomHue}, 70%, 60%), hsl(${(randomHue + 40) % 360}, 70%, 40%))`;
+      }
+    }
+
+    // Animate letters on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const letters = document.querySelectorAll('.letter');
+      
+      letters.forEach((letter, index) => {
+        setTimeout(() => {
+          letter.style.opacity = '0';
+          letter.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            letter.style.transition = 'all 0.5s ease';
+            letter.style.opacity = '1';
+            letter.style.transform = 'translateY(0)';
+          }, 50);
+        }, index * 100);
+      });
+    });
+  </script>
+</body>
+</html>
